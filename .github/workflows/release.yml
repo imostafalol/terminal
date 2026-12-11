@@ -1,0 +1,63 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        include:
+          - { arch: x64,   target: x86_64-pc-windows-msvc }
+          - { arch: x86,   target: i686-pc-windows-msvc }
+          - { arch: arm64, target: aarch64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+
+      - name: Build
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path Cargo.toml -Pattern '^version = "(.*)"').Matches[0].Groups[1].Value
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Installer (NSIS)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) { choco install nsis -y --no-progress }
+          $nsis = (Get-Command makensis -ErrorAction SilentlyContinue).Source
+          if (-not $nsis) { $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe" }
+          & $nsis "/DVERSION=${{ steps.ver.outputs.version }}" "/DARCH=${{ matrix.arch }}" "/DEXEPATH=..\target\${{ matrix.target }}\release\parsiterminal.exe" installer\parsiterminal.nsi
+
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          $v = "${{ steps.ver.outputs.version }}"
+          New-Item -ItemType Directory -Force portable | Out-Null
+          Copy-Item target\${{ matrix.target }}\release\parsiterminal.exe portable\
+          Copy-Item README.md, LICENSE portable\
+          Compress-Archive -Path portable\* -DestinationPath "dist\ParsiTerminal-$v-portable-${{ matrix.arch }}.zip" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parsiterminal-${{ steps.ver.outputs.version }}-${{ matrix.arch }}
+          path: dist/*
+
+      - name: GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
