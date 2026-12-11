@@ -108,25 +108,6 @@
 
 ---
 
-## 🛠️ ساخت از سورس
-
-```bash
-git clone https://github.com/imostafalol/terminal
-```
-
-```powershell
-# ویندوز (Rust + NSIS)
-.\scripts\build.ps1
-```
-```bash
-# لینوکس، کراس‌کامپایل
-./scripts/build-cross.sh
-```
-
-با هر تگ `v*`، گیت‌هاب اکشن نصب‌کننده و نسخهٔ پرتابل را می‌سازد و در Releases می‌گذارد.
-
----
-
 ## 📄 مجوز
 
 کد: MIT. فونت‌های وزیرمتن، وزیر کد، ساحل، شبنم و صمیم از صابر راستی‌کردار، با مجوز SIL OFL 1.1.
