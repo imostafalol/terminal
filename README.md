@@ -7,7 +7,7 @@
   </picture>
 </p>
 
-<h3 align="center">ترمینال تب‌دار ویندوز، با پارسیِ درست<br>حروف چسبیده، ترتیب درست، حتی داخل Claude Code و Codex</h3>
+<h3 align="center">ترمینال پارسی ویندوز<br>حروف چسبیده · پاورشل · cmd</h3>
 
 <p align="center">
   <a href="https://github.com/imostafalol/terminal/releases/latest"><img src="https://img.shields.io/badge/Download-Installer-60CDFF?style=for-the-badge&logo=windows&logoColor=white" alt="Download"></a>
