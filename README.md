@@ -10,10 +10,10 @@
 <h3 align="center">ترمینال تب‌دار ویندوز، با پارسیِ درست<br>حروف چسبیده، ترتیب درست، حتی داخل Claude Code و Codex</h3>
 
 <p align="center">
-  <a href="https://github.com/imostafalol/terminal/releases/latest"><img src="https://img.shields.io/badge/دانلود-نصب‌کننده-60CDFF?style=for-the-badge" alt="دانلود"></a>
-  <a href="https://github.com/imostafalol/terminal/releases"><img src="https://img.shields.io/github/v/release/imostafalol/terminal?style=for-the-badge&label=نسخه&color=24388C" alt="نسخه"></a>
+  <a href="https://github.com/imostafalol/terminal/releases/latest"><img src="https://img.shields.io/badge/Download-Installer-60CDFF?style=for-the-badge&logo=windows&logoColor=white" alt="Download"></a>
+  <a href="https://github.com/imostafalol/terminal/releases"><img src="https://img.shields.io/github/v/release/imostafalol/terminal?style=for-the-badge&label=Release&color=24388C" alt="Release"></a>
   <a href="https://github.com/imostafalol/terminal/stargazers"><img src="https://img.shields.io/github/stars/imostafalol/terminal?style=for-the-badge&color=60CDFF" alt="Stars"></a>
-  <img src="https://img.shields.io/badge/Rust-تک‌فایل-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/Rust-Single%20exe-B7410E?style=for-the-badge&logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows">
   <img src="https://img.shields.io/badge/License-MIT-26425A?style=for-the-badge" alt="MIT">
 </p>
